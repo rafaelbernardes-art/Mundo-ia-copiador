@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>Mundo IA Copiador</title>
+<style>
+:root{--bg:#090b18;--panel:#13172b;--panel2:#1a2040;--purple:#8b5cf6;--cyan:#22d3ee;--text:#f7f7ff;--muted:#a8aecb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29205c 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px;max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:.2px;font-size:19px}.logo span{color:var(--cyan)}.tag{font-size:12px;color:#d9ccff;border:1px solid #59439a;border-radius:99px;padding:6px 10px}
+main{max-width:850px;margin:28px auto;padding:0 16px 50px}.hero{text-align:center;margin:35px 0 28px}.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.04;margin:0 0 14px}.gradient{background:linear-gradient(90deg,var(--cyan),#b794ff,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px;margin:auto;line-height:1.6}
+.card{background:linear-gradient(145deg,rgba(26,32,64,.96),rgba(16,19,38,.98));border:1px solid #34395f;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 18px 55px #0005}
+h2{font-size:19px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 17px;line-height:1.5}
+.drop{border:2px dashed #6253a2;border-radius:17px;padding:25px 14px;text-align:center;background:#0d1024;cursor:pointer}.drop strong{display:block;margin:8px 0 4px}.drop small{color:var(--muted)}input[type=file]{display:none}
+label{display:block;font-weight:650;font-size:14px;margin:16px 0 7px}input[type=text],textarea,select{width:100%;background:#0c1022;border:1px solid #3b426c;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:88px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+button{border:0;border-radius:13px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer;color:#080b19;background:linear-gradient(90deg,var(--cyan),#a78bfa);width:100%;margin-top:16px}button.secondary{background:#262d50;color:white;border:1px solid #454d7a}.preview{display:none;width:100%;max-height:340px;object-fit:contain;background:#050711;border-radius:12px;margin-top:14px}.output{display:none;white-space:pre-wrap;background:#0a0d1c;border:1px solid #3c4267;border-radius:13px;padding:15px;line-height:1.55;font-size:14px}.note{font-size:12px;color:var(--muted);line-height:1.5}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#0e1227;border-radius:13px;padding:13px;font-size:13px;color:var(--muted)}.step b{display:block;color:white;margin-bottom:5px}
+footer{text-align:center;color:#777f9f;font-size:12px;padding:20px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.card{padding:17px}.hero{margin-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🌎 Mundo <span>IA</span></div><div class="tag">CRIATIVIDADE COM IA</div></header>
+<main>
+<section class="hero">
+<h1>Seu vídeo. <span class="gradient">Uma nova história.</span></h1>
+<p>Use um vídeo como referência e crie uma ideia original com outros personagens, falas e visual — sem copiar a identidade de outras pessoas.</p>
+</section>
+<section class="card">
+<h2>① Envie o vídeo de referência</h2>
+<p class="sub">Escolha um vídeo salvo no seu celular. Ele será usado como referência para você descrever a nova versão.</p>
+<label class="drop" for="video"><span style="font-size:34px">🎬</span><strong id="filetitle">Toque para escolher um vídeo</strong><small>MP4, MOV ou WEBM • o arquivo fica no seu aparelho nesta demonstração</small></label>
+<input id="video" type="file" accept="video/*">
+<video id="preview" class="preview" controls></video>
+<label for="characters">② Como devem ser os novos personagens?</label>
+<input id="characters" type="text" placeholder="Ex.: quatro monstrinhos engraçados e coloridos">
+<label for="style">Estilo visual</label>
+<select id="style"><option>Animação 3D cinematográfica</option><option>Desenho animado 2D</option><option>Realista</option><option>Stop motion</option><option>Estilo infantil colorido</option></select>
+<label for="changes">O que você quer mudar?</label>
+<textarea id="changes" placeholder="Ex.: trocar cenário, nomes, roupas e falas; manter apenas a ideia geral e o ritmo..."></textarea>
+<label for="duration">Duração desejada</label>
+<select id="duration"><option>15 segundos</option><option selected>30 segundos</option><option>60 segundos</option><option>90 segundos</option></select>
+<button id="make">✨ Criar roteiro e prompt</button>
+<p class="note">Esta versão gratuita cria um roteiro e um prompt para usar em uma ferramenta de vídeo com IA. Ela não renderiza nem transforma o vídeo automaticamente.</p>
+</section>
+<section class="card">
+<h2>③ Sua nova ideia</h2>
+<p class="sub">O resultado será original: use a referência apenas como inspiração geral e não reutilize personagens, falas ou cenas protegidas sem autorização.</p>
+<div id="output" class="output"></div>
+<button id="copy" class="secondary" style="display:none">Copiar prompt</button>
+</section>
+<section class="card">
+<h2>Como transformar o prompt em vídeo</h2>
+<div class="steps">
+<div class="step"><b>1. Gere o roteiro</b>Preencha o formulário e copie o resultado.</div>
+<div class="step"><b>2. Abra uma IA de vídeo</b>Use uma ferramenta que aceite prompts e, se disponível, vídeo de referência.</div>
+<div class="step"><b>3. Crie e revise</b>Confira se personagens e cenas estão diferentes e se você tem direito de usar o material.</div>
+</div>
+</section>
+</main>
+<footer>© Mundo IA Copiador • Ferramenta demonstrativa gratuita</footer>
+<script>
+const fileInput=document.getElementById('video'), preview=document.getElementById('preview');
+let currentPrompt='';
+fileInput.addEventListener('change',()=>{
+ const f=fileInput.files[0]; if(!f)return;
+ document.getElementById('filetitle').textContent=f.name;
+ preview.src=URL.createObjectURL(f);preview.style.display='block';
+});
+document.getElementById('make').addEventListener('click',()=>{
+ const f=fileInput.files[0], chars=document.getElementById('characters').value.trim()||'personagens totalmente novos e originais';
+ const changes=document.getElementById('changes').value.trim()||'criar cenário, ações e falas originais';
+ const style=document.getElementById('style').value,duration=document.getElementById('duration').value;
+ currentPrompt=`Crie um vídeo ORIGINAL de ${duration}, em ${style}.\n\nPERSONAGENS: ${chars}.\n\nREFERÊNCIA: ${f?'O usuário selecionou o vídeo '+f.name+'. Analise apenas a ideia geral, o tema e o ritmo, se a ferramenta permitir analisar o arquivo.':'Nenhum arquivo foi selecionado; peça uma descrição da ideia de referência.'}\n\nMUDANÇAS DESEJADAS: ${changes}.\n\nINSTRUÇÕES:\n- Desenvolva uma história nova, com começo, desenvolvimento e final.\n- Use personagens, nomes, aparência, diálogos, cenário e ações originais.\n- Não reproduza falas, personagens, logotipos ou cenas protegidas do vídeo de referência.\n- Divida o vídeo em cenas curtas, indicando enquadramento, movimento de câmera, ação, som e fala.\n- Mantenha a aparência dos novos personagens consistente em todas as cenas.\n- Entregue roteiro por cena e um prompt visual separado para cada cena.`;
+ const out=document.getElementById('output');out.textContent=currentPrompt;out.style.display='block';document.getElementById('copy').style.display='block';
+ out.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(currentPrompt);document.getElementById('copy').textContent='Copiado!';}
+ catch(e){document.getElementById('copy').textContent='Selecione e copie o texto acima';}
+});
+</script>
+</body></html>
